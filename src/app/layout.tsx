@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="bg-slate-50">
+      <body className="bg-white">
         {children}
         <JsonLd />
       </body>
