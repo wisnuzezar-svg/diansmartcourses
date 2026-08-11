@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  STUDENT
+  PARENT
+  TEACHER
+  ADMIN
+}
+enum RegistrationStatus {
+  PENDING
+  ACCEPTED
+  SELESAI_TRIAL
+}
+enum JenisLes {
+  PRIVAT
+  KELOMPOK
+}
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String?
+  name         String
+  role         Role     @default(STUDENT)
+  createdAt    DateTime @default(now())
+  @@map("users")
+}
+model Program {
+  id        String  @id @default(cuid())
+  title     String
+  jenjang   String
+  features  String
+  icon      String
+  iconBg    String
+  iconColor String
+  mode      String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+  @@map("programs")
+}
+model Teacher {
+  id        String  @id @default(cuid())
+  name      String
+  title     String
+  avatarUrl String
+  rating    Int     @default(5)
+  bio       String?
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+  @@map("teachers")
+}
+model Testimonial {
+  id        String  @id @default(cuid())
+  name      String
+  role      String
+  avatarUrl String
+  rating    Int     @default(5)
+  quote     String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+  @@map("testimonials")
+}
+model Registration {
+  id            String             @id @default(cuid())
+  nomor         Int                @default(autoincrement()) @unique
+  nama          String
+  jenjang       String
+  mataPelajaran String
+  noWhatsapp    String
+  jenisLes      JenisLes
+  status        RegistrationStatus @default(PENDING)
+  catatan       String?
+  createdAt     DateTime           @default(now())
+  @@map("registrations")
+}

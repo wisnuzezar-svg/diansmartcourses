@@ -1,0 +1,15 @@
+▲ Next.js 16.3.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.127:3000
+- Environments: .env.local, .env
+✓ Ready in 552ms
+✓ Running next.config.ts took 47ms
+
+ GET / 200 in 4.7s (next.js: 363ms, application-code: 4.3s)
+ POST /api/pendaftaran 200 in 2.2s (next.js: 723ms, application-code: 1429ms)
+ POST /api/pendaftaran 200 in 319ms (next.js: 5ms, application-code: 314ms)
+ GET /?v=pg1 200 in 1197ms (next.js: 18ms, application-code: 1179ms)
+ GET /admin/dashboard 307 in 929ms (next.js: 796ms, application-code: 134ms)
+ GET /api/admin/registrations/export 401 in 276ms (next.js: 266ms, application-code: 11ms)
+ GET /admin/login 200 in 154ms (next.js: 65ms, application-code: 89ms)
+ GET / 200 in 1814ms (next.js: 34ms, application-code: 1781ms)
