@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { updateStatus, deleteRegistration } from "@/lib/actions";
@@ -49,10 +50,12 @@ export default async function DashboardPage({
       <header className="bg-white shadow-sm sticky top-0 z-10">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <img
+            <Image
               src="/logo.jpeg"
               alt="Logo"
-              className="h-9 w-9 rounded-full object-cover"
+              width={36}
+              height={36}
+              className="rounded-full object-cover"
             />
             <div>
               <h1 className="text-lg font-bold text-slate-800">Dashboard Admin</h1>

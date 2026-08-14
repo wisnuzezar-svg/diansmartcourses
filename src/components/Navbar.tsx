@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { FaBars } from "react-icons/fa6";
 
 const navLinks = [
@@ -39,9 +40,11 @@ export default function Navbar() {
       <div className="container mx-auto px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex justify-between items-center">
           <a href="#" className="flex items-center" aria-label="Dian Smart Courses">
-            <img
+            <Image
               src="/logo.jpeg"
               alt="Logo Dian Smart Courses"
+              width={32}
+              height={32}
               className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover mr-2 sm:mr-3 shadow-xs"
             />
             <span className="text-lg sm:text-2xl font-bold text-white">Dian Smart Courses</span>

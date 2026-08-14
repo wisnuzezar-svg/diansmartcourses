@@ -1,55 +1,8 @@
 export default function Hero() {
   return (
     <section className="relative min-h-[70vh] flex items-center justify-center text-center px-4 overflow-hidden bg-white pt-24">
-      {/* Background Waves */}
-      <div className="absolute inset-0 z-0 w-full h-full">
-        {/* Layer 3 — paling belakang */}
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 1440 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#2563EB" />
-              <stop offset="100%" stopColor="#1D4ED8" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 0H1440V410C1100 510 900 390 700 530C500 670 250 490 0 590V0Z"
-            fill="url(#blue-gradient)"
-            opacity="0.35"
-          />
-        </svg>
-
-        {/* Layer 2 — tengah */}
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 1440 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0 0H1440V360C1100 460 900 360 700 480C500 600 250 460 0 540V0Z"
-            fill="url(#blue-gradient)"
-            opacity="0.55"
-          />
-        </svg>
-
-        {/* Layer 1 — utama, depan */}
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 1440 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0 0H1440V245C1200 325 1000 225 800 385C600 545 300 325 0 425V0Z"
-            fill="url(#blue-gradient)"
-          />
-        </svg>
-      </div>
+      {/* Background gradient */}
+      <div className="absolute inset-0 z-0 w-full h-full bg-gradient-to-t from-blue-800 to-blue-600" />
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mb-8">
