@@ -1,8 +1,13 @@
 export default function Hero() {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center text-center px-4 overflow-hidden bg-white pt-24">
-      {/* Background gradient */}
-      <div className="absolute inset-0 z-0 w-full h-full bg-gradient-to-t from-blue-800 to-blue-600" />
+    <section className="relative min-h-[90vh] flex items-center justify-center text-center px-4 overflow-hidden bg-white pt-24">
+      {/* Background with wave image */}
+      <div className="absolute inset-0 z-0 w-full h-full">
+        <div 
+          className="absolute inset-0 bg-cover bg-top bg-no-repeat"
+          style={{ backgroundImage: 'url(/wave.png)' }}
+        />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mb-8">

@@ -108,6 +108,22 @@ export default function PendaftaranForm() {
         </div>
       </div>
 
+      {/* Honeypot field - hidden from users, only bots will fill this */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: "1px",
+          height: "1px",
+          opacity: 0,
+        }}
+        aria-hidden="true"
+      />
+
       {error && (
         <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-lg px-4 py-3">
           {error}

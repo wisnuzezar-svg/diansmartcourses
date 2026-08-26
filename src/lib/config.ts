@@ -3,8 +3,8 @@ export const config = {
   siteUrl: "https://www.diansmartcourse.id",
   siteName: "Dian Smart Courses",
   // Nomor WhatsApp admin (format internasional tanpa +)
-  waNumber: "6285213222214",
-  waDisplay: "0852-1322-2214",
+  waNumber: "6281932317726",
+  waDisplay: "0819-3231-7726",
   email: "diansmartcourses2007@gmail.com",
   instagram: "https://www.instagram.com/diansmartcourses",
   instagramHandle: "@diansmartcourses",

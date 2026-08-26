@@ -1,13 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { registrationSchema } from "@/lib/validations";
+import { registrationSchema, checkRateLimit } from "@/lib/validations";
 import type { JenisLes } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
+    // Rate limiting
+    const ip = req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "unknown";
+    if (!checkRateLimit(ip)) {
+      return NextResponse.json(
+        { error: "Terlalu banyak permintaan. Coba lagi dalam 1 menit." },
+        { status: 429 }
+      );
+    }
+
     const formData = await req.formData();
+
+    // Honeypot check
+    const honeypot = String(formData.get("website") ?? "");
+    if (honeypot) {
+      // Bot terdeteksi, return success tapi jangan simpan
+      return NextResponse.json({ ok: true, id: "blocked", nomor: 0 });
+    }
+
     const raw = {
       nama: String(formData.get("nama") ?? ""),
       jenjang: String(formData.get("jenjang") ?? ""),

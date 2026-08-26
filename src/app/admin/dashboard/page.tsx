@@ -38,12 +38,17 @@ export default async function DashboardPage({
     where.jenjang = jenjang;
   }
 
-  const registrations = await prisma.registration.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-  });
-
-  const total = await prisma.registration.count();
+  const [registrations, total, testimonialCount, pendingCount, programCount, teacherCount] = await Promise.all([
+    prisma.registration.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.registration.count(),
+    prisma.testimonial.count({ where: { active: true } }),
+    prisma.registration.count({ where: { status: "PENDING" } }),
+    prisma.program.count({ where: { active: true } }),
+    prisma.teacher.count({ where: { active: true } }),
+  ]);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -60,11 +65,32 @@ export default async function DashboardPage({
             <div>
               <h1 className="text-lg font-bold text-slate-800">Dashboard Admin</h1>
               <p className="text-sm text-slate-500">
-                {total} total pendaftaran · {registrations.length} ditampilkan
+                {total} total pendaftaran · {registrations.length} ditampilkan · {pendingCount > 0 && <span className="font-bold text-orange-600">{pendingCount} pending</span>}
+              </p>
+              <p className="text-xs text-slate-400">
+                {programCount} program · {teacherCount} pengajar · {testimonialCount} testimoni
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <a
+              href="/admin/dashboard/program"
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm font-semibold"
+            >
+              Program
+            </a>
+            <a
+              href="/admin/dashboard/pengajar"
+              className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition text-sm font-semibold"
+            >
+              Pengajar
+            </a>
+            <a
+              href="/admin/dashboard/testimoni"
+              className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition text-sm font-semibold relative"
+            >
+              Testimoni
+            </a>
             <a
               href="/api/admin/registrations/export"
               className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm font-semibold"
